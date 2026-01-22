@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Simulador de G-box ONE</title>
+  <style>
+    body { font-family: Arial; padding: 20px; background: #f0f0f0; }
+    input, button { padding: 10px; margin: 5px; }
+  </style>
+</head>
+<body>
+  <h2>Simulador de G-box ONE</h2>
+  <label>MAC Address:</label>
+  <input type="text" id="mac" value="AA:BB:CC:00:11:22"><br>
+
+  <label>URL do servidor:</label>
+  <input type="text" id="url" value="http://localhost:8888/pages/recebe_sinal_gbox.php" size="60"><br>
+
+  <button onclick="enviar()">Enviar G-box</button>
+  <h3>Testar comandos:</h3>
+<button onclick="enviarComando('led/on')">🔦 LED ON</button>
+<button onclick="enviarComando('reset')">🔁 Reset</button>
+
+<script>
+function enviarComando(cmd) {
+    const ip = prompt("Digite o IP atual do G-box (ex: 192.168.0.101):");
+    if (!ip) return;
+    fetch(`http://${ip}/${cmd}`)
+        .then(res => res.text())
+        .then(text => {
+            document.getElementById('resultado').innerText = "Resposta do G-box:\n\n" + text;
+        })
+        .catch(err => {
+            document.getElementById('resultado').innerText = "Erro ao enviar comando:\n\n" + err;
+        });
+}
+</script>
+
+
+  <pre id="resultado" style="background:#fff;padding:10px;border:1px solid #ccc;"></pre>
+
+  <script>
+    function enviar() {
+      const mac = document.getElementById('mac').value;
+      const url = document.getElementById('url').value;
+
+      fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ gbox_id: "GBOX_ONE", mac: mac })
+      })
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('resultado').innerText = JSON.stringify(data, null, 2);
+      })
+      .catch(err => {
+        document.getElementById('resultado').innerText = "Erro: " + err;
+      });
+    }
+  </script>
+</body>
+</html>

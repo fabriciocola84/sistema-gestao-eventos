@@ -1,0 +1,610 @@
+/* Estilo geral */
+body {
+    font-family: 'Roboto', Arial, sans-serif;
+    background-color: #f5f6fa;
+    margin: 0;
+    padding: 15px;
+    color: #333;
+    line-height: 1.5;
+}
+
+h2 {
+    text-align: center;
+    margin-top: 20px;
+    color: #2c3e50;
+    font-size: 1.3em;
+    font-weight: 500;
+}
+
+/* Estilos do calendário */
+#calendar {
+    max-width: 1000px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Modal de eventos */
+#modalBackdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    z-index: 999;
+}
+
+#modalEvento {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #fff;
+    padding: 20px 30px;
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+    display: none;
+    z-index: 1000;
+    max-width: 400px;
+    width: 100%;
+}
+
+#modalEvento label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 4px;
+    color: #333;
+}
+
+#modalEvento input[type="text"],
+#modalEvento input[type="time"],
+#modalEvento select {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+#modalEvento button {
+    padding: 10px 18px;
+    margin-right: 10px;
+    border: none;
+    border-radius: 5px;
+    background-color: #3498db;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+#modalEvento button:hover {
+    background-color: #2980b9;
+}
+
+#btnExcluir {
+    background-color: #e74c3c;
+}
+
+#btnExcluir:hover {
+    background-color: #c0392b;
+}
+
+/* Estilos para os botões do FullCalendar */
+.fc-button {
+    margin: 0 5px !important;
+    border-radius: 5px !important;
+    border: none !important;
+    padding: 6px 12px !important;
+    font-weight: bold !important;
+}
+
+.fc-button-primary {
+    background-color: #3498db !important;
+    color: white !important;
+    border-color: #3498db !important;
+}
+
+.fc-button-primary:hover {
+    background-color: #2980b9 !important;
+    border-color: #2980b9 !important;
+}
+
+/* Estilos para cadastro.php e componentes */
+.section {
+    background-color: #ffffff;
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 12px;
+    border: 1px solid #dfe6e9;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.section h3 {
+    margin: 0 0 8px;
+    font-size: 1.1em;
+    color: #2d3436;
+    font-weight: 500;
+}
+
+.section p {
+    margin: 0 0 4px;
+    font-size: 0.9em;
+    color: #2d3436;
+}
+
+.button-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.btn {
+    padding: 8px 16px;
+    font-size: 0.9em;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    color: #ffffff;
+    background-color: #2c3e50;
+}
+
+.btn:hover {
+    background-color: #34495e;
+}
+
+.btn-secondary {
+    background-color: #636e72;
+}
+
+.btn-secondary:hover {
+    background-color: #7f8c8d;
+}
+
+.btn-clear {
+    background-color: #636e72;
+}
+
+.btn-clear:hover {
+    background-color: #7f8c8d;
+}
+
+.local-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #dfe6e9;
+}
+
+.local-item:last-child {
+    border-bottom: none;
+}
+
+.local-name {
+    font-weight: 500;
+    font-size: 0.95em;
+    color: #2d3436;
+}
+
+.local-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.local-icons {
+    display: flex;
+    gap: 6px;
+    font-size: 0.9em;
+}
+
+.local-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.local-actions button {
+    padding: 4px 8px;
+    font-size: 0.85em;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    color: #ffffff;
+}
+
+.btn-edit {
+    background-color: #2c3e50;
+}
+
+.btn-edit:hover {
+    background-color: #34495e;
+}
+
+.btn-delete {
+    background-color: #636e72;
+}
+
+.btn-delete:hover {
+    background-color: #7f8c8d;
+}
+
+.modal-wizard {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    transition: opacity 0.3s ease;
+}
+
+.modal-wizard.active {
+    display: flex;
+}
+
+.modal-content-wizard {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 500px;
+    color: #333;
+    border: 1px solid #dfe6e9;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    position: relative;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-content-wizard h2 {
+    color: #2c3e50;
+    font-size: 1.5em;
+    margin: 0 0 15px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.wizard-step {
+    display: none; /* Garante que todas as etapas estejam ocultas por padrão */
+}
+
+.wizard-step.active {
+    display: block !important; /* Exibe apenas a etapa ativa */
+    visibility: visible !important;
+    opacity: 1 !important;
+    height: auto !important;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    font-weight: 500;
+    margin-bottom: 5px;
+    color: #2d3436;
+}
+
+.form-group input[type="text"],
+.form-group input[type="date"],
+.form-group input[type="time"],
+.form-group select {
+    width: 100%; /* Garante que ocupe 100% do contêiner pai */
+    padding: 10px;
+    border: 1px solid #dfe6e9;
+    border-radius: 5px;
+    font-size: 1em;
+    color: #333;
+    background-color: #fff;
+    box-sizing: border-box; /* Inclui padding e border no cálculo da largura */
+    max-width: 100%; /* Evita que estoure o contêiner */
+    margin: 0; /* Remove margens indesejadas */
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="date"]:focus,
+.form-group input[type="time"]:focus,
+.form-group select:focus {
+    border-color: #3498db;
+    outline: none;
+}
+
+.button-group {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn {
+    padding: 10px 20px;
+    font-size: 1em;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    color: #fff;
+    background-color: #3498db; /* Botão azul */
+    flex: 1;
+    text-align: center;
+}
+
+.btn:hover {
+    background-color: #2980b9;
+}
+
+.btn-secondary {
+    background-color: #e74c3c; /* Botão vermelho */
+}
+
+.btn-secondary:hover {
+    background-color: #c0392b;
+}
+
+#erroHorario, #erroLocais, #erroVelocidade, #erroWifi, #erroPortas {
+    color: #e74c3c;
+    font-size: 0.9em;
+    margin-top: 5px;
+    text-align: center;
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    .section {
+        padding: 10px;
+        margin-bottom: 10px;
+    }
+
+    .section h3 {
+        font-size: 1em;
+    }
+
+    .section p {
+        font-size: 0.85em;
+    }
+
+    .button-group {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .btn {
+        width: 100%;
+        padding: 8px;
+        font-size: 0.85em;
+    }
+
+    .local-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .local-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .modal-content-wizard {
+        width: 95%;
+        padding: 15px;
+    }
+
+    .modal-content-wizard h2 {
+        font-size: 1.3em;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+        padding: 12px;
+    }
+
+    #modalEvento {
+        width: 90%;
+        padding: 15px;
+    }
+
+    #modalEvento button {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+	.wizard-step .form-group,
+.wizard-step .button-group {
+    padding-left: 12px;
+    padding-right: 12px;
+}
+
+}
+
+div.wizard-step.active {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    height: auto !important;
+}
+
+select.readonly, select.bloqueado {
+    pointer-events: none;
+    background-color: #f0f0f0;
+    color: #888;
+}
+
+.fc-day-disabled {
+    background-color: #e0e0e0 !important;
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.sala-bloco .hidden {
+    display: none !important;
+}
+
+.wizard-step.active .sala-bloco .hidden {
+    display: none !important;
+}
+
+.sala-content {
+    margin-left: 12px;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: Arial, sans-serif; /* Adicionei uma fonte padrão para melhor legibilidade */
+}
+.modal-wizard {
+    position: fixed; /* Mudei para fixed para melhor posicionamento em iframes */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0,0,0,0.5);
+}
+.modal-content-wizard {
+    width: 90%; /* Reduzi de 100% para 90% para dar um espaço lateral */
+    max-width: 600px; /* Limite máximo para não ficar gigante em telas grandes */
+    height: auto; /* Em vez de 100%, deixa o height se ajustar ao conteúdo */
+    max-height: 80vh; /* Máximo 80% da altura da tela para evitar overflow excessivo */
+    margin: 20px auto; /* Margens para centralizar e dar espaço */
+    padding: 20px; /* Adicionei padding interno para refinamento */
+    background-color: #fff; /* Fundo branco para contraste */
+    border-radius: 8px; /* Bordas arredondadas para um look mais refinado */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2); /* Sombra suave para profundidade */
+    overflow-y: auto; /* Scroll se o conteúdo for maior que a altura */
+}
+/* Media Query para celulares (telas ≤ 768px) */
+@media (max-width: 768px) {
+    .modal-content-wizard {
+        width: 95%; /* Um pouco mais largo no mobile para usar o espaço, mas ainda compacto */
+        max-width: 100%; /* Ocupa quase toda a largura no mobile */
+        padding: 15px; /* Padding menor para não apertar */
+        margin: 10px auto; /* Margens menores */
+    }
+    .form-group {
+        margin-bottom: 15px; /* Espaçamento menor entre campos no mobile */
+    }
+    .button-group button {
+        width: 100%; /* Botões full-width no mobile para facilitar toque */
+        margin-bottom: 10px; /* Espaço entre botões */
+    }
+}
+.wizard-step .form-group {
+    padding-left: 10px;
+    padding-right: 10px;
+}
+.modal-content-wizard {
+    padding-left: 25px;
+    padding-right: 25px;
+}
+.wizard-step .button-group {
+    padding-left: 10px;
+    padding-right: 10px;
+}
+.wizard-step .button-group {
+    justify-content: flex-start;
+    gap: 10px;
+}
+
+.wizard-step .btn {
+    border-radius: 6px;
+    padding: 10px 16px;
+    font-size: 0.9em;
+    background-color: #3498db;
+    color: #fff;
+    font-weight: 500;
+    border: none;
+    transition: background-color 0.3s ease;
+}
+
+.wizard-step .btn:hover {
+    background-color: #2980b9;
+}
+
+/* Remove vermelho para padronizar tudo azul */
+.wizard-step .btn.btn-secondary {
+    background-color: #3498db;
+}
+
+.wizard-step .btn.btn-secondary:hover {
+    background-color: #2980b9;
+}
+.wizard-step .button-group .btn:hover,
+.wizard-step .button-group .btn.btn-secondary:hover {
+    background-color: #2980b9 !important;
+}
+/* Corrige qualquer botão com classe btn-secondary dentro do modal wizard */
+.modal-content-wizard .btn,
+.modal-content-wizard .btn.btn-secondary {
+    background-color: #3498db !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 6px !important;
+    font-size: 0.9em;
+    padding: 10px 16px !important;
+    font-weight: 500;
+    transition: background-color 0.3s ease;
+}
+
+.modal-content-wizard .btn:hover,
+.modal-content-wizard .btn.btn-secondary:hover {
+    background-color: #2980b9 !important;
+}
+/* Botão padrão (azul escuro) */
+.btn {
+    padding: 10px 20px;
+    font-size: 1em;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background-color: #2c3e50;
+    color: #fff;
+    transition: background-color 0.3s ease;
+    font-weight: 500;
+}
+
+/* Hover no botão azul escuro */
+.btn:hover {
+    background-color: #34495e;
+}
+
+/* Botão laranja para ações de voltar/cancelar */
+.btn-laranja {
+    background-color: #f39c12;
+    color: #fff;
+}
+
+.btn-laranja:hover {
+    background-color: #e67e22;
+}

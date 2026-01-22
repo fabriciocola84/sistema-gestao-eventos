@@ -1,0 +1,15 @@
+Array
+(
+    [cliente_id] => 4
+    [usuario] => jobbox
+    [tipo] => admin
+    [permissoes] => Array
+        (
+            [0] => ver_dashboard
+            [1] => ver_agenda
+            [2] => ver_relatorios
+            [3] => admin
+        )
+
+    [cliente_editado] => 56
+)

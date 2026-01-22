@@ -1,0 +1,623 @@
+/* Estilo geral */
+body {
+    font-family: 'Roboto', Arial, sans-serif;
+    background-color: #f5f6fa;
+    margin: 0;
+    padding: 15px;
+    color: #333;
+    line-height: 1.5;
+}
+
+h2 {
+    text-align: center;
+    margin-top: 20px;
+    color: #2c3e50;
+    font-size: 1.3em;
+    font-weight: 500;
+}
+
+/* Estilos do calendário */
+#calendar {
+    max-width: 1000px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Modal de eventos */
+#modalBackdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    z-index: 999;
+}
+
+#modalEvento {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #fff;
+    padding: 20px 30px;
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+    display: none;
+    z-index: 1000;
+    max-width: 400px;
+    width: 100%;
+}
+
+#modalEvento label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 4px;
+    color: #333;
+}
+
+#modalEvento input[type="text"],
+#modalEvento input[type="time"],
+#modalEvento select {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+#modalEvento button {
+    padding: 10px 18px;
+    margin-right: 10px;
+    border: none;
+    border-radius: 5px;
+    background-color: #3498db;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+#modalEvento button:hover {
+    background-color: #2980b9;
+}
+
+#btnExcluir {
+    background-color: #e74c3c;
+}
+
+#btnExcluir:hover {
+    background-color: #c0392b;
+}
+
+/* Estilos dos botões do FullCalendar */
+.fc-button {
+    margin: 0 5px !important;
+    border-radius: 5px !important;
+    border: none !important;
+    padding: 6px 12px !important;
+    font-weight: bold !important;
+}
+
+.fc-button-primary {
+    background-color: #3498db !important;
+    color: white !important;
+    border-color: #3498db !important;
+}
+
+.fc-button-primary:hover {
+    background-color: #2980b9 !important;
+    border-color: #2980b9 !important;
+}
+
+/* Estilos para cadastro.php e componentes */
+.section {
+    background-color: #ffffff;
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 12px;
+    border: 1px solid #dfe6e9;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.section h3 {
+    margin: 0 0 8px;
+    font-size: 1.1em;
+    color: #2d3436;
+    font-weight: 500;
+}
+
+.section p {
+    margin: 0 0 4px;
+    font-size: 0.9em;
+    color: #2d3436;
+}
+
+.button-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.btn {
+    padding: 8px 16px;
+    font-size: 0.9em;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    color: #ffffff;
+    background-color: #2c3e50;
+}
+
+.btn:hover {
+    background-color: #34495e;
+}
+
+.btn-secondary {
+    background-color: #636e72;
+}
+
+.btn-secondary:hover {
+    background-color: #7f8c8d;
+}
+
+.btn-clear {
+    background-color: #636e72;
+}
+
+.btn-clear:hover {
+    background-color: #7f8c8d;
+}
+
+.local-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #dfe6e9;
+}
+
+.local-item:last-child {
+    border-bottom: none;
+}
+
+.local-name {
+    font-weight: 500;
+    font-size: 0.95em;
+    color: #2d3436;
+}
+
+.local-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.local-icons {
+    display: flex;
+    gap: 6px;
+    font-size: 0.9em;
+}
+
+.local-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.local-actions button {
+    padding: 4px 8px;
+    font-size: 0.85em;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    color: #ffffff;
+}
+
+.btn-edit {
+    background-color: #2c3e50;
+}
+
+.btn-edit:hover {
+    background-color: #34495e;
+}
+
+.btn-delete {
+    background-color: #636e72;
+}
+
+.btn-delete:hover {
+    background-color: #7f8c8d;
+}
+
+.modal-wizard {
+    display: none !important;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-wizard.active {
+    display: flex !important;
+}
+
+.modal-wizard[style*="display: flex"] {
+    display: flex !important;
+}
+
+.modal-content-wizard {
+    background: #ffffff;
+    padding: 15px;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 450px;
+    color: #2d3436;
+    border: 1px solid #dfe6e9;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.modal-content-wizard h2 {
+    color: #2d3436;
+    font-size: 1.3em;
+    margin: 0 0 12px;
+    font-weight: 500;
+}
+
+.wizard-step {
+    display: none;
+}
+
+.wizard-step.active {
+    display: block;
+}
+
+.form-group {
+    margin-bottom: 10px;
+}
+
+label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 0.9em;
+    color: #2d3436;
+}
+
+#listaLocais label {
+    color: #2d3436;
+    font-weight: 500;
+}
+
+#cadastroHardware label {
+    color: #2d3436;
+    font-weight: 500;
+    font-size: 0.9em;
+}
+
+#cadastroHardware input {
+    background-color: #fff;
+    color: #2d3436;
+    padding: 8px;
+    font-size: 0.9em;
+    width: 100%;
+    border-radius: 5px;
+    border: 1px solid #dfe6e9;
+    box-sizing: border-box;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="number"],
+select {
+    width: 100%;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #dfe6e9;
+    font-size: 0.9em;
+    background-color: #fff;
+    color: #2d3436;
+    box-sizing: border-box;
+}
+
+input[type="text"][id^="preco_"] {
+    text-align: right;
+    font-family: monospace;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="number"]:focus,
+select:focus {
+    outline: 2px solid #2c3e50;
+    border-color: #2c3e50;
+}
+
+.servico-container {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.servico-container select {
+    width: 50%;
+}
+
+.servico-container input {
+    width: 50%;
+}
+
+.local-container {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.local-container span {
+    width: 50px;
+    font-size: 0.9em;
+    color: #2d3436;
+    flex-shrink: 0;
+}
+
+.local-container input {
+    flex: 1;
+    min-width: 120px;
+    padding: 8px;
+    font-size: 0.9em;
+    border: 1px solid #dfe6e9;
+    border-radius: 5px;
+}
+
+.local-container button {
+    background: none;
+    border: none;
+    font-size: 16px;
+    padding: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: inline-block;
+}
+
+.btn-opcoes {
+    color: #2c3e50;
+}
+
+.btn-opcoes:hover {
+    color: #34495e;
+}
+
+.btn-remover {
+    color: #636e72;
+}
+
+.btn-remover:hover {
+    color: #7f8c8d;
+}
+
+.opcoes-local {
+    padding: 6px 10px;
+    margin-top: 4px;
+    background: #f7f7f7;
+    border-radius: 4px;
+    font-size: 0.85em;
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.opcoes-local label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #2d3436;
+}
+
+.opcoes-local input[type="checkbox"] {
+    accent-color: #2c3e50;
+}
+
+#formAdicionarLocal .opcoes-local label {
+    color: #2d3436;
+    font-weight: 500;
+}
+
+#formAdicionarLocal .opcoes-local input[type="checkbox"] {
+    accent-color: #2c3e50;
+}
+
+.add-local-btn {
+    background: none;
+    color: #2c3e50;
+    border: none;
+    font-size: 0.85em;
+    padding: 6px 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.add-local-btn:hover {
+    color: #34495e;
+}
+
+.local-porta-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.local-porta-container select {
+    flex: 1;
+    border: 1px solid #dfe6e9;
+}
+
+.local-porta-container button {
+    padding: 8px;
+    font-size: 0.85em;
+}
+
+/* Media Queries para responsividade */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    .section {
+        padding: 10px;
+        margin-bottom: 10px;
+    }
+
+    .section h3 {
+        font-size: 1em;
+    }
+
+    .section p {
+        font-size: 0.85em;
+    }
+
+    .button-group {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .btn {
+        width: 100%;
+        padding: 8px;
+        font-size: 0.85em;
+    }
+
+    .local-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .local-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .modal-content-wizard {
+        padding: 12px;
+        width: 95%;
+    }
+
+    .modal-content-wizard h2 {
+        font-size: 1.2em;
+        margin-bottom: 10px;
+    }
+
+    .form-group {
+        margin-bottom: 8px;
+    }
+
+    .servico-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .servico-container select,
+    .servico-container input {
+        width: 100%;
+    }
+
+    .local-container {
+        gap: 5px;
+    }
+
+    .local-container span {
+        width: 45px;
+        font-size: 0.85em;
+    }
+
+    .local-container input {
+        min-width: 100px;
+        padding: 7px;
+        font-size: 0.85em;
+    }
+
+    .local-container button {
+        font-size: 14px;
+        padding: 3px;
+    }
+
+    .opcoes-local {
+        padding: 5px 8px;
+        font-size: 0.8em;
+        gap: 3px;
+    }
+
+    .add-local-btn {
+        font-size: 0.8em;
+        padding: 5px 0;
+        margin-top: 8px;
+    }
+
+    #containerLocais {
+        max-height: 200px;
+        padding-right: 5px;
+    }
+
+    #listaLocais label {
+        font-size: 0.9em;
+    }
+
+    #cadastroHardware label {
+        display: block;
+        margin-bottom: 4px;
+    }
+
+    .local-porta-container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .local-porta-container select {
+        width: 100%;
+    }
+
+    .local-porta-container button {
+        width: 100%;
+        margin-top: 5px;
+    }
+
+    #modalEvento {
+        width: 90%;
+        padding: 15px;
+    }
+
+    #modalEvento button {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+}
+div.wizard-step.active {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    height: auto !important;
+}
+select.readonly, select.bloqueado {
+    pointer-events: none;
+    background-color: #f0f0f0;
+    color: #888;
+}
+.fc-day-disabled {
+    background-color: #e0e0e0 !important;
+    pointer-events: none;
+    opacity: 0.6;
+}

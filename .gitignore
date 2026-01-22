@@ -1,0 +1,5 @@
+agendamento/logs/*.log
+agendamento/logs/*.txt
+tmp/*.log
+tmp/*.txt
+*.log
